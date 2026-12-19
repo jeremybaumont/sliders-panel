@@ -1,0 +1,93 @@
+<svg viewBox="0 0 860 740" width="820" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+    .hd { font-size: 11px; font-weight: 600; text-anchor: middle; }
+    .msg { font-size: 10px; fill: #1e293b; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .band { font-size: 11px; font-weight: 600; fill: #475569; }
+    .note { font-size: 10px; fill: #64748b; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <text x="430" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b">LED Slider - Main Flows</text>
+
+  <!-- Lifelines -->
+  <g stroke="#cbd5e1" stroke-dasharray="4,4">
+    <line x1="90" y1="84" x2="90" y2="715"/>
+    <line x1="220" y1="84" x2="220" y2="715"/>
+    <line x1="350" y1="84" x2="350" y2="715"/>
+    <line x1="480" y1="84" x2="480" y2="715"/>
+    <line x1="610" y1="84" x2="610" y2="715"/>
+    <line x1="740" y1="84" x2="740" y2="715"/>
+  </g>
+
+  <!-- Section bands -->
+  <rect x="20" y="100" width="820" height="22" rx="4" fill="#f1f5f9"/>
+  <text x="30" y="115" class="band">A. Button press: sticky preset</text>
+  <rect x="20" y="262" width="820" height="22" rx="4" fill="#f1f5f9"/>
+  <text x="30" y="277" class="band">B. Telegram /show: timed overlay on top of the preset</text>
+  <rect x="20" y="532" width="820" height="22" rx="4" fill="#f1f5f9"/>
+  <text x="30" y="547" class="band">C. Overlay expires, then the preset is toggled off</text>
+
+  <!-- Messages -->
+  <g stroke="#64748b" fill="none">
+    <!-- A -->
+    <path d="M92,146 L602,146" marker-end="url(#arrow)"/>
+    <path d="M612,176 L732,176" marker-end="url(#arrow)"/>
+    <path d="M608,244 L98,244" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <!-- B -->
+    <path d="M222,310 L342,310" marker-end="url(#arrow)"/>
+    <path d="M478,338 L358,338" marker-end="url(#arrow)"/>
+    <path d="M352,366 L472,366" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <path d="M482,432 L602,432" marker-end="url(#arrow)"/>
+    <path d="M612,460 L732,460" marker-end="url(#arrow)"/>
+    <path d="M478,488 L358,488" marker-end="url(#arrow)"/>
+    <path d="M348,516 L228,516" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    <!-- C -->
+    <path d="M612,614 L732,614" marker-end="url(#arrow)"/>
+    <path d="M92,644 L602,644" marker-end="url(#arrow)"/>
+    <path d="M612,674 L732,674" marker-end="url(#arrow)"/>
+    <path d="M608,702 L98,702" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  </g>
+  <g class="msg">
+    <text x="350" y="139">press ON-AIR (debounced, 30 ms)</text>
+    <text x="675" y="169">ON-AIR, red, sticky</text>
+    <text x="350" y="237">button LED on</text>
+    <text x="285" y="303">/show green 30s Lunch!</text>
+    <text x="415" y="331">getUpdates (long-poll)</text>
+    <text x="415" y="359">update: text, chat id</text>
+    <text x="545" y="425">Show{text, color, 30s}</text>
+    <text x="675" y="453">overlay: Lunch!</text>
+    <text x="415" y="481">sendMessage</text>
+    <text x="285" y="509">"Showing for 30s"</text>
+    <text x="675" y="607">resume ON-AIR</text>
+    <text x="350" y="637">press ON-AIR again (toggle)</text>
+    <text x="675" y="667">clear, idle screen</text>
+    <text x="350" y="695">button LED off</text>
+  </g>
+
+  <!-- Notes (activation boxes on lifelines) -->
+  <rect x="650" y="196" width="180" height="26" rx="4" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="740" y="213" class="note" fill="#166534">scroll right-to-left, 60 fps</text>
+  <rect x="405" y="382" width="150" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="480" y="399" class="note" fill="#b45309">allowlist check + parse</text>
+  <rect x="535" y="568" width="150" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="610" y="585" class="note" fill="#b45309">30 s overlay timer expires</text>
+
+  <!-- Participant headers -->
+  <rect x="30" y="48" width="120" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="90" y="70" class="hd" fill="#1e40af">Arcade button</text>
+  <rect x="160" y="48" width="120" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="220" y="70" class="hd" fill="#1e40af">Telegram user</text>
+  <rect x="290" y="48" width="120" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="350" y="70" class="hd" fill="#1e40af">Bot API</text>
+  <rect x="420" y="48" width="120" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="480" y="70" class="hd" fill="#b45309">Net task (core 0)</text>
+  <rect x="550" y="48" width="120" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="610" y="70" class="hd" fill="#b45309">Controller</text>
+  <rect x="680" y="48" width="120" height="36" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="740" y="70" class="hd" fill="#166534">Renderer + LEDs</text>
+</svg>

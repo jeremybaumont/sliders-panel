@@ -1,0 +1,154 @@
+<svg viewBox="0 0 950 475" width="900" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+    .t1 { font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .t2 { font-size: 10px; text-anchor: middle; fill: #64748b; }
+    .lbl { font-size: 10px; fill: #64748b; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#ec4899"/>
+    </marker>
+  </defs>
+
+  <text x="475" y="32" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b">LED Slider - System Architecture</text>
+
+  <!-- 1. Group: ESP32 firmware x=320..780, y=60..339 -->
+  <rect x="320" y="60" width="460" height="279" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4"/>
+  <text x="330" y="74" font-size="11" fill="#64748b">ESP32-S3 firmware (FreeRTOS, Arduino core)</text>
+
+  <!-- 2. Connectors -->
+  <!-- Telegram app <-> Bot API -->
+  <path d="M145,115 L159,115" stroke="#3b82f6" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M165,133 L151,133" stroke="#3b82f6" fill="none" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <!-- Bot API <-> Telegram client (client polls, gets updates, sends replies) -->
+  <path d="M335,115 L301,115" stroke="#3b82f6" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M295,133 L329,133" stroke="#3b82f6" fill="none" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <!-- client -> parser -->
+  <path d="M465,122 L479,122" stroke="#f59e0b" fill="none" marker-end="url(#arrow-orange)"/>
+  <!-- parser -> queue -->
+  <path d="M550,154 L550,169" stroke="#f59e0b" fill="none" marker-end="url(#arrow-orange)"/>
+  <!-- buttons -> button input -->
+  <path d="M145,207 L329,207" stroke="#3b82f6" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="230" y="197" class="lbl" text-anchor="middle">GPIO, pull-up</text>
+  <!-- button input -> queue -->
+  <path d="M465,207 L479,207" stroke="#f59e0b" fill="none" marker-end="url(#arrow-orange)"/>
+  <!-- queue -> controller -->
+  <path d="M615,207 L629,207" stroke="#f59e0b" fill="none" marker-end="url(#arrow-orange)"/>
+  <!-- config <-> controller -->
+  <path d="M685,154 L685,169" stroke="#a855f7" fill="none" marker-end="url(#arrow-purple)"/>
+  <path d="M715,175 L715,160" stroke="#a855f7" fill="none" marker-end="url(#arrow-purple)"/>
+  <!-- controller -> renderer -->
+  <path d="M700,239 L700,254" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <!-- font -> renderer -->
+  <path d="M615,292 L629,292" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <!-- renderer -> level shifter -->
+  <path d="M765,292 L799,292" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <!-- level shifter -> panels -->
+  <path d="M870,324 L870,359" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <!-- PSU -> panels -->
+  <path d="M765,397 L799,397" stroke="#ec4899" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="782" y="387" class="lbl" text-anchor="middle">5V</text>
+  <!-- PSU -> ESP32 -->
+  <path d="M700,365 L700,350" stroke="#ec4899" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="690" y="361" class="lbl" text-anchor="end">5V</text>
+
+  <!-- 3. Boxes -->
+  <!-- Col0 x=20..140 -->
+  <rect x="20" y="95" width="120" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="80" y="117" class="t1" fill="#1e40af">Telegram app</text>
+  <text x="80" y="135" class="t2">phone / desktop</text>
+
+  <rect x="20" y="180" width="120" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="80" y="202" class="t1" fill="#1e40af">Arcade buttons</text>
+  <text x="80" y="220" class="t2">4x, lit, on the case</text>
+
+  <!-- Col1 x=170..290 -->
+  <rect x="170" y="95" width="120" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="230" y="117" class="t1" fill="#1e40af">Telegram Bot API</text>
+  <text x="230" y="135" class="t2">api.telegram.org</text>
+
+  <!-- Interior row1 -->
+  <rect x="340" y="95" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="400" y="117" class="t1" fill="#b45309">Telegram client</text>
+  <text x="400" y="135" class="t2">long-poll over TLS</text>
+
+  <rect x="490" y="95" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="550" y="117" class="t1" fill="#b45309">Command parser</text>
+  <text x="550" y="135" class="t2">/show red 5m ...</text>
+
+  <rect x="640" y="95" width="120" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="700" y="117" class="t1" fill="#6b21a8">Config (NVS)</text>
+  <text x="700" y="135" class="t2">presets, allowlist</text>
+
+  <!-- Interior row2 -->
+  <rect x="340" y="180" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="400" y="202" class="t1" fill="#b45309">Button input</text>
+  <text x="400" y="220" class="t2">debounce + hold</text>
+
+  <rect x="490" y="180" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="550" y="202" class="t1" fill="#b45309">Command queue</text>
+  <text x="550" y="220" class="t2">FreeRTOS xQueue</text>
+
+  <rect x="640" y="180" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="700" y="202" class="t1" fill="#b45309">Controller</text>
+  <text x="700" y="220" class="t2">sticky + overlay</text>
+
+  <!-- Interior row3 -->
+  <rect x="340" y="265" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="400" y="287" class="t1" fill="#b45309">WiFi + OTA</text>
+  <text x="400" y="305" class="t2">setup portal, updates</text>
+
+  <rect x="490" y="265" width="120" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="550" y="287" class="t1" fill="#166534">Font + layout</text>
+  <text x="550" y="305" class="t2">5x7 glyphs, UTF-8</text>
+
+  <rect x="640" y="265" width="120" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="700" y="287" class="t1" fill="#166534">Renderer</text>
+  <text x="700" y="305" class="t2">60 fps scroll, RMT</text>
+
+  <!-- Right col x=810..930 -->
+  <rect x="810" y="265" width="120" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="870" y="287" class="t1" fill="#166534">74AHCT125</text>
+  <text x="870" y="305" class="t2">3.3V to 5V data</text>
+
+  <rect x="810" y="370" width="120" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="870" y="392" class="t1" fill="#166534">WS2812B panels</text>
+  <text x="870" y="410" class="t2">2x 8x32 = 64x8 px</text>
+
+  <!-- PSU x=640..760 -->
+  <rect x="640" y="370" width="120" height="54" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="700" y="392" class="t1" fill="#9d174d">5V 10A PSU</text>
+  <text x="700" y="410" class="t2">fused, 2 feed points</text>
+
+  <!-- Legend -->
+  <g font-size="10" fill="#64748b" transform="translate(-47,0)">
+    <rect x="160" y="440" width="12" height="12" rx="2" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="178" y="450">External input</text>
+    <rect x="290" y="440" width="12" height="12" rx="2" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="308" y="450">Firmware logic</text>
+    <rect x="420" y="440" width="12" height="12" rx="2" fill="#f3e8ff" stroke="#a855f7"/>
+    <text x="438" y="450">Persistent config</text>
+    <rect x="560" y="440" width="12" height="12" rx="2" fill="#d1fae5" stroke="#22c55e"/>
+    <text x="578" y="450">LED output path</text>
+    <rect x="690" y="440" width="12" height="12" rx="2" fill="#fce7f3" stroke="#ec4899"/>
+    <text x="708" y="450">Power</text>
+    <line x1="760" y1="446" x2="790" y2="446" stroke="#3b82f6" stroke-dasharray="4,3"/>
+    <text x="796" y="450">reply / response</text>
+  </g>
+</svg>

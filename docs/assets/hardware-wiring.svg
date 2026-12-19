@@ -1,0 +1,114 @@
+<svg viewBox="0 0 925 455" width="900" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+    .t1 { font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .t2 { font-size: 10px; text-anchor: middle; fill: #64748b; }
+    .pin { font-size: 11px; fill: #1e293b; }
+    .lbl { font-size: 10px; fill: #64748b; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrow-red-lg" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 L3,6 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <text x="462" y="32" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b">LED Slider - Hardware Wiring</text>
+
+  <!-- Notes group x=470..700, y=253..387 -->
+  <rect x="470" y="253" width="230" height="134" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4"/>
+  <text x="480" y="267" font-size="11" fill="#64748b">Wiring notes</text>
+  <g class="lbl" font-size="10">
+    <text x="482" y="290">74AHCT125: VCC 5V, 1OE to GND,</text>
+    <text x="482" y="306">unused inputs to GND.</text>
+    <text x="482" y="326">Keep the data wire under 30 cm.</text>
+    <text x="482" y="346">Firmware power cap: 5V x 4A.</text>
+    <text x="482" y="366">Default brightness: 25%.</text>
+  </g>
+
+  <!-- 5V rail (thick) -->
+  <path d="M315,90 L905,90 L905,260 Q905,280 894,280" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arrow-red-lg)"/>
+  <text x="610" y="80" class="lbl" text-anchor="middle">5V rail, 18 AWG (panel 2 fed directly: power injection)</text>
+  <!-- rail drops -->
+  <path d="M330,92 L330,129" stroke="#ef4444" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="340" y="118" class="lbl">5V pin</text>
+  <path d="M535,92 L535,162" stroke="#ef4444" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="545" y="140" class="lbl">VCC</text>
+  <path d="M805,92 L805,162" stroke="#ef4444" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="815" y="140" class="lbl">+5V, 1000µF</text>
+
+  <!-- PSU -> fuse -->
+  <path d="M175,90 L189,90" stroke="#ef4444" fill="none" marker-end="url(#arrow-red)"/>
+
+  <!-- Data path -->
+  <path d="M425,200 L459,200" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M605,200 L619,200" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M705,200 L719,200" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M805,232 L805,242" stroke="#22c55e" fill="none" marker-end="url(#arrow-green)"/>
+  <text x="815" y="242" class="lbl">DOUT to DIN</text>
+
+  <!-- Inputs -->
+  <path d="M195,200 L229,200" stroke="#3b82f6" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M235,280 L201,280" stroke="#3b82f6" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M105,248 L105,238" stroke="#3b82f6" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="115" y="245" class="lbl">LED -</text>
+  <path d="M195,360 L229,360" stroke="#64748b" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Boxes -->
+  <rect x="20" y="63" width="150" height="54" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="95" y="85" class="t1" fill="#9d174d">5V 10A PSU</text>
+  <text x="95" y="103" class="t2">AU plug, via DC jack</text>
+
+  <rect x="200" y="63" width="110" height="54" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="255" y="85" class="t1" fill="#9d174d">5A fuse</text>
+  <text x="255" y="103" class="t2">inline blade</text>
+
+  <!-- ESP32 x=240..420, y=140..400 -->
+  <rect x="240" y="140" width="180" height="260" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="330" y="162" class="t1" fill="#b45309">ESP32-S3 DevKitC-1</text>
+  <text x="330" y="178" class="t2">N16R8, USB-C for flashing</text>
+  <text x="250" y="204" class="pin">GPIO4-7</text>
+  <text x="410" y="204" class="pin" text-anchor="end">GPIO16</text>
+  <text x="250" y="284" class="pin">GPIO10-13</text>
+  <text x="250" y="364" class="pin">GPIO8/9 I2C</text>
+
+  <rect x="20" y="173" width="170" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="105" y="195" class="t1" fill="#1e40af">Arcade buttons x4</text>
+  <text x="105" y="213" class="t2">switch to GND, int. pull-up</text>
+
+  <rect x="20" y="253" width="170" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="105" y="275" class="t1" fill="#1e40af">NPN drivers x4</text>
+  <text x="105" y="293" class="t2">S8050 + 1k base, button LEDs</text>
+
+  <rect x="20" y="333" width="170" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="105" y="355" class="t1" fill="#1e293b">BH1750 (optional)</text>
+  <text x="105" y="373" class="t2">auto brightness</text>
+
+  <rect x="470" y="173" width="130" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="535" y="195" class="t1" fill="#166534">74AHCT125</text>
+  <text x="535" y="213" class="t2">1A in, 1Y out</text>
+
+  <rect x="630" y="182" width="70" height="36" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="665" y="204" class="t1" fill="#166534">330 Ω</text>
+
+  <rect x="730" y="173" width="150" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="805" y="195" class="t1" fill="#166534">Panel 1 (8x32)</text>
+  <text x="805" y="213" class="t2">WS2812B, DIN</text>
+
+  <rect x="730" y="253" width="150" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="805" y="275" class="t1" fill="#166534">Panel 2 (8x32)</text>
+  <text x="805" y="293" class="t2">chained, 64x8 total</text>
+
+  <text x="462" y="430" font-size="11" fill="#1e293b" text-anchor="middle">All grounds tied together: PSU -, ESP32 GND, 74AHCT125 GND, both panels, NPN emitters, buttons.</text>
+</svg>
